@@ -27,7 +27,7 @@ RUN npm run build
 
 # Připnuto i s otiskem, stejně jako rozcestník a přehled na platformě:
 # `alpine` se posouvá s každým vydáním.
-FROM nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS runtime
+FROM nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 AS runtime
 
 # Z jakého commitu je tahle image. Servíruje se na /verze a nasazovací
 # workflow podle toho pozná, že na produkci běží právě tenhle commit.
