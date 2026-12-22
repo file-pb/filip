@@ -9,7 +9,7 @@
 # na tom spadl: cesty byly psané pro kontext web/ a `COPY package.json`
 # soubor nenašel (9. 10. 2026).
 
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /src
 
 # Závislosti zvlášť, aby se vrstva nepřestavovala při každé změně textu.
