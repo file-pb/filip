@@ -33,6 +33,12 @@ FROM nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05d
 # workflow podle toho pozná, že na produkci běží právě tenhle commit.
 ARG VERZE=neznama
 
+# Opravy OS balíčků, které základní obraz ještě nemá: 22. 12. 2026 měl
+# busybox r31 se třemi HIGH, oprava r35 už byla v Alpine (sken V2,
+# platform/docs/BEZPECNOST-DOHLED.md). Stojí za `ARG VERZE`, aby buildx
+# nevzal vrstvu z cache a upgrade se pustil při každém buildu.
+RUN apk upgrade --no-cache
+
 COPY --from=build /src/out /usr/share/nginx/html
 COPY deploy/nginx/default.conf /etc/nginx/conf.d/default.conf
 
