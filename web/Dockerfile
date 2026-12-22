@@ -51,6 +51,14 @@ ENV VERZE=$VERZE
 # /verze jako obyčejný soubor — nginx ho vydá a nic se nemusí šablonovat.
 RUN printf '{"verze":"%s"}\n' "$VERZE" > /usr/share/nginx/html/verze
 
+# Bez roota (S2, 22. 12. 2026): master nginxu jinak běží jako root. Image
+# má uživatele `nginx` (101); stačí mu dát mezipaměť, adresář konfigurace
+# (šablony se do něj rozbalují při startu) a pid mimo /run. Port 8080
+# root nepotřebuje.
+RUN sed -i -e '/^user /d' -e 's,^pid .*,pid /tmp/nginx.pid;,' /etc/nginx/nginx.conf \
+ && chown -R nginx:nginx /var/cache/nginx /etc/nginx/conf.d
+USER nginx
+
 EXPOSE 8080
 
 # Kontrakt platformy chce /health. Tady ho obsluhuje nginx přímo, takže
